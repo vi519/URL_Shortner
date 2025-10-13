@@ -16,8 +16,10 @@ async function handleExecutionShortURL(req,res){
         redirectURL:body.url,
         visitHistory:[]
     })
-
-    return  res.status(200).json({msg:`short id is ${shortID}`})
+ return res.render("home",{
+        id:shortID
+    })
+    //return  res.status(200).json({msg:`short id is ${shortID}`})
 
 }
 
@@ -37,5 +39,20 @@ async function handleURLRedirection(req,res){
 }
 
 
+async function handleAnalytics(req,res){
+    const shortId=req.params.shortId
+    const result=await URL.findOne({shortId})
+    return res.json({totalClicks:result.visitHistory.length,analytic:result.visitHistory})
 
-module.exports={handleExecutionShortURL,handleURLRedirection}
+}
+
+async function handleHTMLRender(req,res){
+    const allUrls=await URL.find({})
+    return res.render("home",{
+        urls:allUrls
+    })
+
+}
+
+
+module.exports={handleExecutionShortURL,handleURLRedirection,handleAnalytics,handleHTMLRender}
